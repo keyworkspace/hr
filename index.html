@@ -3,346 +3,330 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#06315d">
+  <meta name="theme-color" content="#00406e">
   <meta name="description" content="Tienda de ropa en El Salvador. Explora prendas listas para usar en nuestra tienda en línea y conoce el servicio de sublimación de camisas por encargo de HR Print.">
-  <title>Inicio — Tienda de ropa | H&R</title>
+  <title>Inicio — Tienda de ropa | H&amp;R</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
-  <style>
-    .hr-home{--home-navy:#06315d;--home-navy-dark:#042240;--home-gold:#f6b715;--home-turquoise:#0d9b9a;--home-cyan:#00c7c2;--home-paper:#ffffff;--home-soft:#e6e5e3;--home-muted:#425466;--home-red:#c82333;color:var(--home-navy);background:var(--home-paper);font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
-    .hr-home *{box-sizing:border-box}
-    .hr-home a{color:inherit;text-decoration:none}
-    .hr-home img{display:block;width:100%;height:100%;object-fit:cover}
-    .hr-home .home-wrap{width:min(88%,1440px);margin-inline:auto}
-    .hr-home .home-kicker{display:inline-flex;align-items:center;gap:12px;padding:4px 10px;background:rgba(13,155,154,.12);color:var(--home-turquoise);font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase}
-    .hr-home .home-kicker:before{content:"";width:22px;height:2px;background:var(--home-gold)}
-    .hr-home .home-title{font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.02}
-    .hr-home .home-copy{color:var(--home-muted);font-size:14px;line-height:1.85;letter-spacing:-.005em}
-    .hr-home .home-button{display:inline-flex;align-items:center;justify-content:space-between;gap:32px;min-height:52px;padding:0 24px;border:2px solid var(--home-navy);background:var(--home-navy);color:#ffffff!important;font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;transition:background .25s,color .25s,border-color .25s,transform .25s}
-    .hr-home .home-button:hover{background:var(--home-gold);border-color:var(--home-gold);color:var(--home-navy)!important;transform:translateY(-2px)}
-    .hr-home .home-button::after{content:"";display:inline-block;flex:0 0 auto;width:7px;height:7px;border-top:2px solid currentColor;border-right:2px solid currentColor;transform:rotate(45deg);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
-    .hr-home .home-button:hover::after{transform:rotate(45deg) translate(3px,0)}
-    .hr-home .home-button--light{border-color:var(--home-gold);background:var(--home-gold);color:var(--home-navy)!important}
-    .hr-home .home-button--light:hover{background:var(--home-cyan);border-color:var(--home-cyan);color:var(--home-navy-dark)!important}
-    .hr-home .home-section{padding:clamp(76px,9vw,132px) 0}
-    .hr-home .home-section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:30px;margin:28px 0 48px}
-    .hr-home .home-section-head h2{max-width:760px;margin:0;font-size:clamp(36px,5vw,64px)}
-    .hr-home .home-section-head p{max-width:310px;margin:0 0 7px}
-
-    .hr-home .home-hero{position:relative;isolation:isolate;height:min(790px,calc(100svh - 90px));min-height:620px;overflow:hidden;background:var(--home-navy);color:#ffffff}
-    .hr-home .hero-carousel{position:absolute;inset:0;z-index:0;overflow:hidden}
-    .hr-home .hero-track{position:relative;width:100%;height:100%}
-    .hr-home .hero-slide{position:absolute;inset:0;width:100%;height:100%;overflow:hidden;isolation:isolate;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .8s ease,visibility 0s .8s}
-    .hr-home .hero-slide.is-active{z-index:1;opacity:1;visibility:visible;pointer-events:auto;transition:opacity .8s ease,visibility 0s 0s}
-    .hr-home .hero-slide__media{position:absolute;inset:0;z-index:-2;overflow:hidden;background:var(--home-navy-dark)}
-    .hr-home .hero-slide__media img{display:block;width:100%;height:100%;object-fit:cover;object-position:center 38%}
-    .hr-home .hero-slide__veil{position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,rgba(6,49,93,.88) 0%,rgba(6,49,93,.64) 52%,rgba(6,49,93,.2) 100%),linear-gradient(0deg,rgba(4,34,64,.55),transparent 55%)}
-    .hr-home .hero-slide__body{position:relative;z-index:1;width:min(88%,1440px);height:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:90px 0 125px;color:#ffffff;text-align:center}
-    .hr-home .hero-slide__body .home-title{max-width:1050px;margin:0 auto 34px;color:#ffffff;font-size:clamp(46px,6.8vw,92px);line-height:1.05;text-align:center}
-    .hr-home .hero-slide__body .home-title em{color:var(--home-gold);font-style:normal;border-bottom:4px solid var(--home-cyan);padding-bottom:2px}
-    .hr-home .hero-slide__body .home-hero-actions{display:flex;justify-content:center;align-items:center;margin-top:0}
-    .hr-home .hero-slide__body .home-button{min-width:210px;justify-content:center;gap:20px;border-color:var(--home-gold);background:var(--home-gold);color:var(--home-navy)!important}
-    .hr-home .hero-slide__body .home-button:hover{background:var(--home-cyan);border-color:var(--home-cyan);color:var(--home-navy-dark)!important}
-    .hr-home .home-hero-bottom{position:absolute;right:6%;bottom:25px;left:6%;z-index:4;display:flex;justify-content:space-between;gap:20px;color:rgba(255,255,255,.92);font-size:10px;font-weight:600;letter-spacing:1.2px;text-transform:uppercase;pointer-events:none}
-    .hr-home .hero-controls{position:absolute;right:6%;bottom:62px;z-index:5;display:flex;align-items:center;gap:10px}
-    .hr-home .hero-control{display:grid;place-items:center;width:40px;height:40px;padding:0;border:1px solid rgba(255,255,255,.75);border-radius:50%;background:rgba(6,49,93,.55);color:#ffffff;font:inherit;font-size:21px;line-height:1;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-    .hr-home .hero-control:hover,.hr-home .hero-control:focus-visible{background:var(--home-gold);border-color:var(--home-gold);color:var(--home-navy)}
-    .hr-home .hero-dots{display:flex;align-items:center;gap:7px}
-    .hr-home .hero-dot{width:7px;height:7px;padding:0;border:0;border-radius:8px;background:rgba(255,255,255,.45);cursor:pointer;transition:width .25s,background .25s}
-    .hr-home .hero-dot[aria-current="true"]{width:22px;background:var(--home-cyan)}
-
-    .hr-home .home-intro{text-align:center;background:var(--home-paper)}
-    .hr-home .home-intro-inner{max-width:900px;margin:0 auto}
-    .hr-home .home-intro h2{margin:24px 0;font-size:clamp(36px,5vw,66px)}
-    .hr-home .home-intro h2 em{color:var(--home-turquoise);font-style:normal}
-    .hr-home .home-intro .home-copy{max-width:600px;margin:0 auto}
-    .hr-home .home-signature{display:inline-block;margin-top:30px;padding:6px 16px;background:var(--home-navy);color:var(--home-gold);font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:18px;font-weight:700;letter-spacing:2px}
-
-    .hr-home .home-categories{background:var(--home-soft);border-top:4px solid var(--home-gold)}
-    .hr-home .home-category-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-    .hr-home .home-category{min-width:0;background:#ffffff;padding-bottom:18px;border-bottom:3px solid var(--home-navy)}
-    .hr-home .home-category-image{position:relative;aspect-ratio:4/5;overflow:hidden;background:#d8dce0}
-    .hr-home .home-category-image img{transition:transform .7s ease}
-    .hr-home .home-category:hover img{transform:scale(1.045)}
-    .hr-home .home-category-meta{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 16px 0}
-    .hr-home .home-category-meta h3{margin:0;font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:clamp(20px,2vw,26px);font-weight:700;color:var(--home-navy)}
-    .hr-home .home-category-meta span{padding:2px 8px;background:rgba(13,155,154,.14);color:var(--home-turquoise);font-size:11px;font-weight:700;letter-spacing:1px}
-    .hr-home .home-category-link{display:inline-block;margin:9px 16px 0;color:var(--home-navy);font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;border-bottom:2px solid var(--home-gold);padding-bottom:2px}
-
-    .hr-home .home-editorial{display:grid;grid-template-columns:1.05fr .95fr;min-height:620px;background:var(--home-navy);color:#ffffff}
-    .hr-home .home-editorial-image{min-height:500px;overflow:hidden}
-    .hr-home .home-editorial-image img{object-position:center 30%}
-    .hr-home .home-editorial-content{display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:clamp(42px,7vw,105px)}
-    .hr-home .home-editorial-content .home-kicker{background:rgba(0,199,194,.16);color:var(--home-cyan)}
-    .hr-home .home-editorial-content h2{margin:24px 0;font-size:clamp(36px,4.6vw,62px);color:#ffffff}
-    .hr-home .home-editorial-content h2 em{color:var(--home-gold);font-style:normal}
-    .hr-home .home-editorial-content p{max-width:430px;margin:0 0 28px;color:#d7e2ec;font-size:14px;line-height:1.85}
-
-    .hr-home .home-values{background:#ffffff}
-    .hr-home .home-values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:52px}
-    .hr-home .home-value{padding-top:22px;border-top:3px solid var(--home-gold)}
-    .hr-home .home-value-number{display:inline-block;padding:2px 8px;background:rgba(6,49,93,.08);color:var(--home-navy);font-size:11px;font-weight:700;letter-spacing:1.2px}
-    .hr-home .home-value h3{margin:17px 0 10px;font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:24px;font-weight:700;color:var(--home-navy)}
-    .hr-home .home-value p{margin:0;color:var(--home-muted);font-size:13px;line-height:1.85}
-
-    .hr-home .home-how{background:var(--home-soft);border-top:3px solid var(--home-turquoise)}
-    .hr-home .home-how-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:50px}
-    .hr-home .home-step{padding:28px;background:#ffffff;border:1px solid rgba(6,49,93,.12);border-top:4px solid var(--home-navy)}
-    .hr-home .home-step-number{display:inline-block;padding:4px 10px;background:var(--home-gold);font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:16px;font-weight:700;color:var(--home-navy)}
-    .hr-home .home-step h3{margin:14px 0 8px;font-family:"Plus Jakarta Sans","Helvetica Neue",Arial,sans-serif;font-size:22px;font-weight:700;color:var(--home-navy)}
-    .hr-home .home-step p{margin:0;color:var(--home-muted);font-size:13px;line-height:1.85}
-
-    .hr-home .home-cta{padding:clamp(80px,11vw,145px) 20px;text-align:center;background:var(--home-navy);color:#ffffff;border-top:4px solid var(--home-gold)}
-    .hr-home .home-cta-inner{max-width:850px;margin:auto}
-    .hr-home .home-cta .home-kicker{justify-content:center;background:rgba(0,199,194,.16);color:var(--home-cyan)}
-    .hr-home .home-cta h2{margin:24px 0;font-size:clamp(40px,5.6vw,74px);color:#ffffff}
-    .hr-home .home-cta h2 em{color:var(--home-gold);font-style:normal}
-    .hr-home .home-cta p{max-width:510px;margin:0 auto 30px;color:#d7e2ec}
-    .hr-home .home-cta .home-button{border-color:var(--home-gold);background:var(--home-gold);color:var(--home-navy)!important}
-    .hr-home .home-cta .home-button:hover{background:var(--home-cyan);border-color:var(--home-cyan);color:var(--home-navy-dark)!important}
-
-    @media(max-width:900px){
-      .hr-home .home-category-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-      .hr-home .home-category:last-child{grid-column:1/-1;max-width:calc(50% - 11px)}
-      .hr-home .home-editorial{grid-template-columns:1fr}
-      .hr-home .home-editorial-image{min-height:520px;max-height:650px}
-      .hr-home .home-editorial-content{padding:65px 7%}
-    }
-    @media(max-width:600px){
-      .hr-home .home-wrap{width:88%}
-      .hr-home .home-hero{height:88svh;min-height:680px;max-height:820px}
-      .hr-home .hero-slide__body{width:88%;padding:75px 0 145px;align-items:center;text-align:center}
-      .hr-home .hero-slide__body .home-title{max-width:100%;font-size:clamp(38px,9.5vw,64px);line-height:1.08;text-align:center;margin:0 auto 28px}
-      .hr-home .hero-slide__body .home-hero-actions{width:100%;justify-content:center}
-      .hr-home .hero-slide__body .home-button{width:auto;min-width:210px;max-width:280px}
-      .hr-home .hero-slide__veil{background:linear-gradient(90deg,rgba(6,49,93,.9),rgba(6,49,93,.55)),linear-gradient(0deg,rgba(4,34,64,.7),transparent 78%)}
-      .hr-home .home-hero-bottom{font-size:9px;letter-spacing:1px}
-      .hr-home .hero-controls{right:6%;bottom:68px}
-      .hr-home .hero-control{width:36px;height:36px}
-      .hr-home .hero-slide__body .home-hero-actions{gap:9px;margin-top:24px}
-      .hr-home .home-section-head{display:block;margin:28px 0 32px}
-      .hr-home .home-section-head p{margin-top:18px}
-      .hr-home .home-category-grid{grid-template-columns:1fr;gap:30px}
-      .hr-home .home-category:last-child{grid-column:auto;max-width:none}
-      .hr-home .home-category-image{aspect-ratio:5/4}
-      .hr-home .home-editorial-image{min-height:420px}
-      .hr-home .home-values-grid,.hr-home .home-how-grid{grid-template-columns:1fr;gap:24px}
-      .hr-home .home-value{padding-top:18px}
-      .hr-home .home-step{padding:24px}
-      .hr-home .home-cta h2{font-size:clamp(36px,9.5vw,56px)}
-      .hr-home .home-button{width:100%;max-width:340px}
-    }
-    @media(prefers-reduced-motion:reduce){
-      .hr-home *,.hr-home *:before,.hr-home *:after{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}
-      .hr-home .hero-slide{transition:none!important}
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Kumbh+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/hr-univo.css">
 </head>
 <body data-page="inicio">
-  <div data-layout="header"></div>
 
-  <main id="main-content" class="hr-home">
-    <section class="home-hero" aria-labelledby="home-title">
-      <div class="hero-carousel">
-        <div class="hero-track">
-
-          <article class="hero-slide is-active" aria-hidden="false">
-            <div class="hero-slide__media">
-              <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="" loading="eager" fetchpriority="high">
-            </div>
-            <div class="hero-slide__veil"></div>
-            <div class="hero-slide__body">
-              <h1 id="home-title" class="home-title">El estilo<br>se lleva <em>puesto.</em></h1>
-              <div class="home-hero-actions">
-                <a class="home-button" href="tienda.html">Ir a la tienda</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="hero-slide" aria-hidden="true">
-            <div class="hero-slide__media">
-              <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
-            </div>
-            <div class="hero-slide__veil"></div>
-            <div class="hero-slide__body">
-              <h2 class="home-title">Ropa lista<br><em>para usar.</em></h2>
-              <div class="home-hero-actions">
-                <a class="home-button" href="tienda.html">Ver la tienda</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="hero-slide" aria-hidden="true">
-            <div class="hero-slide__media">
-              <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
-            </div>
-            <div class="hero-slide__veil"></div>
-            <div class="hero-slide__body">
-              <h2 class="home-title">Prendas que<br>hablan <em>de ti.</em></h2>
-              <div class="home-hero-actions">
-                <a class="home-button" href="tienda.html">Ir a la tienda</a>
-              </div>
-            </div>
-          </article>
-
-          <article class="hero-slide" aria-hidden="true">
-            <div class="hero-slide__media">
-              <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
-            </div>
-            <div class="hero-slide__veil"></div>
-            <div class="hero-slide__body">
-              <h2 class="home-title">Camisas sublimadas<br><em>por encargo.</em></h2>
-              <div class="home-hero-actions">
-                <a class="home-button" href="sedes.html#hr-print">Conocer HR Print</a>
-              </div>
-            </div>
-          </article>
-
-        </div>
+  <!-- TOPBAR -->
+  <div class="u-topbar">
+    <div class="u-wrap u-topbar-in">
+      <span>Tienda de ropa · El Salvador</span>
+      <div class="u-topbar-links">
+        <a href="sedes.html">Sedes y horarios</a>
+        <a href="sedes.html#hr-print">HR Print</a>
+        <a href="education.html">H&amp;R Education</a>
       </div>
+    </div>
+  </div>
 
-      <div class="hero-controls" aria-label="Controles del carrusel">
-        <button class="hero-control hero-prev" type="button" aria-label="Diapositiva anterior">‹</button>
-        <div class="hero-dots" aria-label="Seleccionar diapositiva">
-          <button class="hero-dot" type="button" aria-label="Ir a la diapositiva 1" aria-current="true"></button>
-          <button class="hero-dot" type="button" aria-label="Ir a la diapositiva 2" aria-current="false"></button>
-          <button class="hero-dot" type="button" aria-label="Ir a la diapositiva 3" aria-current="false"></button>
-          <button class="hero-dot" type="button" aria-label="Ir a la diapositiva 4" aria-current="false"></button>
+  <!-- HEADER -->
+  <header class="u-header">
+    <div class="u-wrap u-header-in">
+      <a class="u-logo" href="index.html">H&amp;R<span>Hernández &amp; Romero</span></a>
+      <nav class="u-nav" aria-label="Navegación principal">
+        <a href="index.html" aria-current="page">Inicio</a>
+        <a href="tienda.html">Tienda</a>
+        <a href="novedades.html">Novedades</a>
+        <a href="education.html">Education</a>
+        <a href="sedes.html">Sedes</a>
+      </nav>
+      <a class="u-btn u-btn--yellow" href="tienda.html">Ir a la tienda</a>
+      <button class="u-burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav-principal">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content">
+
+    <!-- HERO / CARRUSEL -->
+    <section class="u-hero" aria-label="Destacados">
+      <article class="u-hero-slide is-active">
+        <img src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="" loading="eager" fetchpriority="high">
+        <div class="u-hero-body">
+          <span class="u-hero-tag">Hernández &amp; Romero</span>
+          <h1>El estilo<br>se lleva <em>puesto.</em></h1>
+          <p>Ropa lista para usar, seleccionada para acompañarte en cada día. Sin complicaciones, con identidad.</p>
+          <div class="u-hero-actions">
+            <a class="u-btn u-btn--yellow" href="tienda.html">Ir a la tienda</a>
+          </div>
         </div>
-        <button class="hero-control hero-next" type="button" aria-label="Diapositiva siguiente">›</button>
-      </div>
+      </article>
 
-      <div class="home-hero-bottom"><span>Tienda de ropa · Sublimación por encargo</span><span>Ropa · Estilo · Identidad</span></div>
+      <article class="u-hero-slide">
+        <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
+        <div class="u-hero-body">
+          <span class="u-hero-tag">Tienda en línea</span>
+          <h2>Ropa lista<br><em>para usar.</em></h2>
+          <p>Explora nuestras categorías y encuentra tu próxima elección en la tienda.</p>
+          <div class="u-hero-actions">
+            <a class="u-btn u-btn--yellow" href="tienda.html">Ver la tienda</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u-hero-slide">
+        <img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
+        <div class="u-hero-body">
+          <span class="u-hero-tag">Estilo</span>
+          <h2>Prendas que<br>hablan <em>de ti.</em></h2>
+          <p>Cada pieza está pensada para expresar tu forma de vestir.</p>
+          <div class="u-hero-actions">
+            <a class="u-btn u-btn--yellow" href="tienda.html">Ir a la tienda</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="u-hero-slide">
+        <img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=2200&q=88" alt="" loading="lazy">
+        <div class="u-hero-body">
+          <span class="u-hero-tag">HR Print</span>
+          <h2>Camisas sublimadas<br><em>por encargo.</em></h2>
+          <p>Personalizamos camisas con la identidad de tu grupo, institución o equipo.</p>
+          <div class="u-hero-actions">
+            <a class="u-btn u-btn--yellow" href="sedes.html#hr-print">Conocer HR Print</a>
+          </div>
+        </div>
+      </article>
+
+      <div class="u-hero-controls" aria-label="Controles del carrusel">
+        <button class="u-hero-btn u-prev" type="button" aria-label="Diapositiva anterior">‹</button>
+        <div class="u-dots" role="tablist" aria-label="Seleccionar diapositiva">
+          <button class="u-dot" type="button" aria-label="Ir a la diapositiva 1" aria-current="true"></button>
+          <button class="u-dot" type="button" aria-label="Ir a la diapositiva 2" aria-current="false"></button>
+          <button class="u-dot" type="button" aria-label="Ir a la diapositiva 3" aria-current="false"></button>
+          <button class="u-dot" type="button" aria-label="Ir a la diapositiva 4" aria-current="false"></button>
+        </div>
+        <button class="u-hero-btn u-next" type="button" aria-label="Diapositiva siguiente">›</button>
+      </div>
     </section>
 
-    <section class="home-section home-intro">
-      <div class="home-wrap home-intro-inner">
-        <span class="home-kicker">Nuestra visión</span>
-        <h2 class="home-title">Vestir no es solo elegir una prenda. Es <em>elegir cómo expresarte.</em></h2>
-        <p class="home-copy">Hernández &amp; Romero es una tienda de ropa. No fabricamos prendas: seleccionamos y vendemos ropa lista para usar, y personalizamos camisas mediante sublimación por encargo.</p>
-        <span class="home-signature">TIENDA DE ROPA</span>
+    <!-- INTRO -->
+    <section class="u-section u-section--white">
+      <div class="u-wrap" style="text-align:center;max-width:900px">
+        <span class="u-kicker">Nuestra visión</span>
+        <h2 class="u-h2">Vestir no es solo elegir una prenda.<br>Es <em>elegir cómo expresarte.</em></h2>
+        <p class="u-lead" style="margin-inline:auto">Hernández &amp; Romero es una tienda de ropa. No fabricamos prendas: seleccionamos y vendemos ropa lista para usar, y personalizamos camisas mediante sublimación por encargo.</p>
+        <span class="u-kicker" style="margin-top:28px;background:var(--u-navy);color:var(--u-yellow);letter-spacing:2.4px">Tienda de ropa</span>
       </div>
     </section>
 
-    <section class="home-section home-categories" id="categorias">
-      <div class="home-wrap">
-        <span class="home-kicker">Explora prendas</span>
-        <div class="home-section-head">
-          <h2 class="home-title">Encuentra tu<br>próxima elección.</h2>
-          <p class="home-copy">Explora nuestras categorías de ropa lista para usar y encuentra tu próxima elección.</p>
+    <!-- CATEGORÍAS -->
+    <section class="u-section u-section--soft" id="categorias">
+      <div class="u-wrap">
+        <div class="u-head u-reveal">
+          <div>
+            <span class="u-kicker">Explora prendas</span>
+            <h2 class="u-h2">Encuentra tu<br>próxima elección.</h2>
+          </div>
+          <p class="u-lead">Explora nuestras categorías de ropa lista para usar y encuentra tu próxima elección.</p>
         </div>
-        <div class="home-category-grid">
-          <a class="home-category" href="tienda.html">
-            <div class="home-category-image"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Personas vistiendo diferentes prendas de moda" loading="lazy"></div>
-            <div class="home-category-meta"><h3>Ropa casual</h3><span>01</span></div>
-            <span class="home-category-link">Ver en la tienda</span>
+
+        <div class="u-grid u-grid--3">
+          <a class="u-card u-reveal" href="tienda.html">
+            <div class="u-card-img"><img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1000&q=85" alt="Personas vistiendo diferentes prendas de moda" loading="lazy"></div>
+            <div class="u-card-meta"><h3>Ropa casual</h3><span>01</span></div>
+            <span class="u-card-link">Ver en la tienda</span>
           </a>
-          <a class="home-category" href="tienda.html">
-            <div class="home-category-image"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Selección de prendas de vestir organizadas" loading="lazy"></div>
-            <div class="home-category-meta"><h3>Prendas esenciales</h3><span>02</span></div>
-            <span class="home-category-link">Ver en la tienda</span>
+          <a class="u-card u-card--teal u-reveal" href="tienda.html">
+            <div class="u-card-img"><img src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&w=1000&q=85" alt="Selección de prendas de vestir organizadas" loading="lazy"></div>
+            <div class="u-card-meta"><h3>Prendas esenciales</h3><span>02</span></div>
+            <span class="u-card-link">Ver en la tienda</span>
           </a>
-          <a class="home-category" href="tienda.html">
-            <div class="home-category-image"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Look contemporáneo con prendas de vestir" loading="lazy"></div>
-            <div class="home-category-meta"><h3>Estilo urbano</h3><span>03</span></div>
-            <span class="home-category-link">Ver en la tienda</span>
+          <a class="u-card u-card--yellow u-reveal" href="tienda.html">
+            <div class="u-card-img"><img src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?auto=format&fit=crop&w=1000&q=85" alt="Look contemporáneo con prendas de vestir" loading="lazy"></div>
+            <div class="u-card-meta"><h3>Estilo urbano</h3><span>03</span></div>
+            <span class="u-card-link">Ver en la tienda</span>
           </a>
         </div>
-        <p class="home-copy" style="margin-top:34px;font-size:12px">La disponibilidad de modelos, tallas y colores se confirma al consultar cada prenda en la tienda en línea.</p>
+
+        <p class="u-lead" style="font-size:12px;margin-top:30px">La disponibilidad de modelos, tallas y colores se confirma al consultar cada prenda en la tienda en línea.</p>
       </div>
     </section>
 
-    <section class="home-editorial" aria-labelledby="editorial-title">
-      <div class="home-editorial-image"><img src="https://images.unsplash.com/photo-1525507119028-ed4c629a60a3?auto=format&fit=crop&w=1400&q=85" alt="Prendas de vestir en una selección de moda" loading="lazy"></div>
-      <div class="home-editorial-content">
-        <span class="home-kicker">Esencia de la tienda</span>
-        <h2 id="editorial-title" class="home-title">Ropa lista para usar.<br><em>Personalización por encargo.</em></h2>
-        <p>No fabricamos la ropa que vendemos: la seleccionamos para ti. La sublimación se aplica sobre camisas por encargo, para clientes generales y proyectos educativos, a través de HR Print.</p>
-        <a class="home-button home-button--light" href="sobre-nosotros.html">Conoce cómo trabajamos</a>
+    <!-- EDITORIAL / HR PRINT -->
+    <section class="u-split" aria-labelledby="editorial-title">
+      <div class="u-split-media">
+        <img src="https://images.unsplash.com/photo-1523381210434-271e8be1f52b?auto=format&fit=crop&w=1400&q=85" alt="Camisas personalizadas por sublimación" loading="lazy">
+      </div>
+      <div class="u-split-body u-reveal">
+        <span class="u-kicker">HR Print</span>
+        <h2 id="editorial-title" class="u-h2" style="color:#fff">Camisas sublimadas<br><em style="color:var(--u-yellow);border-color:var(--u-yellow)">por encargo.</em></h2>
+        <p>No fabricamos las prendas: seleccionamos la ropa y aplicamos el diseño por sublimación en HR Print, nuestro departamento especializado. Ideal para instituciones, salones y equipos de emprendimiento.</p>
+        <a class="u-btn u-btn--yellow" href="sedes.html#hr-print">Conocer HR Print</a>
       </div>
     </section>
 
-    <section class="home-section home-values">
-      <div class="home-wrap">
-        <span class="home-kicker">Lo que nos define</span>
-        <div class="home-section-head">
-          <h2 class="home-title">Una tienda de ropa.<br>Una identidad propia.</h2>
-          <p class="home-copy">Queremos que explorar, elegir y comprar tus prendas sea una experiencia clara y sencilla.</p>
+    <!-- VALORES -->
+    <section class="u-section u-section--white">
+      <div class="u-wrap">
+        <div class="u-head u-reveal">
+          <div>
+            <span class="u-kicker">Por qué H&amp;R</span>
+            <h2 class="u-h2">Tres razones para<br>elegirnos.</h2>
+          </div>
+          <p class="u-lead">Cada detalle de la tienda está pensado para acompañarte.</p>
         </div>
-        <div class="home-values-grid">
-          <article class="home-value"><span class="home-value-number">01 / TIENDA</span><h3>Ropa lista para usar</h3><p>Prendas seleccionadas para distintas ocasiones, preferencias y formas de combinar.</p></article>
-          <article class="home-value"><span class="home-value-number">02 / ENCARGO</span><h3>Sublimación de camisas</h3><p>Personalizamos camisas por encargo a través de HR Print, para clientes generales y Education.</p></article>
-          <article class="home-value"><span class="home-value-number">03 / ATENCIÓN</span><h3>Compra en línea</h3><p>Explora el catálogo y compra en nuestra tienda en línea disponible 24/7.</p></article>
+
+        <div class="u-grid u-grid--3">
+          <article class="u-step u-reveal">
+            <span class="u-step-num">01</span>
+            <h3>Selección cuidada</h3>
+            <p>Elegimos cada prenda pensando en calidad, comodidad y estilo, para que encuentres ropa lista para usar.</p>
+          </article>
+          <article class="u-step u-reveal">
+            <span class="u-step-num">02</span>
+            <h3>Sublimación por encargo</h3>
+            <p>Personalizamos camisas con la identidad de tu grupo, institución o equipo mediante HR Print.</p>
+          </article>
+          <article class="u-step u-reveal">
+            <span class="u-step-num">03</span>
+            <h3>Atención cercana</h3>
+            <p>Te acompañamos en la elección, la cotización y la entrega de tu pedido.</p>
+          </article>
         </div>
       </div>
     </section>
 
-    <section class="home-section home-how">
-      <div class="home-wrap">
-        <span class="home-kicker">Compra en línea</span>
-        <div class="home-section-head">
-          <h2 class="home-title">Tu próxima prenda,<br>en tres pasos.</h2>
-          <p class="home-copy">Nuestra tienda en línea está disponible las 24 horas. Agrega tus prendas al carrito y completa tu compra directamente en la tienda oficial.</p>
+    <!-- CÓMO -->
+    <section class="u-section u-section--soft">
+      <div class="u-wrap">
+        <div class="u-head u-reveal">
+          <div>
+            <span class="u-kicker">Cómo funciona</span>
+            <h2 class="u-h2">Tres pasos,<br>sin complicaciones.</h2>
+          </div>
         </div>
-        <div class="home-how-grid">
-          <article class="home-step"><span class="home-step-number">01</span><h3>Explora</h3><p>Revisa el catálogo de ropa en nuestra tienda en línea.</p></article>
-          <article class="home-step"><span class="home-step-number">02</span><h3>Elige</h3><p>Selecciona tus prendas favoritas y revisa tallas y detalles.</p></article>
-          <article class="home-step"><span class="home-step-number">03</span><h3>Compra</h3><p>Completa tu pedido en la tienda en línea.</p></article>
+        <div class="u-grid u-grid--3">
+          <article class="u-step u-reveal">
+            <span class="u-step-num">01</span>
+            <h3>Explora la tienda</h3>
+            <p>Revisa las categorías y descubre las prendas disponibles.</p>
+          </article>
+          <article class="u-step u-reveal">
+            <span class="u-step-num">02</span>
+            <h3>Elige tus prendas</h3>
+            <p>Confirma modelos, tallas y colores directamente en la tienda en línea.</p>
+          </article>
+          <article class="u-step u-reveal">
+            <span class="u-step-num">03</span>
+            <h3>Personaliza con HR Print</h3>
+            <p>Si buscas camisas sublimadas por encargo, escríbenos y cotizamos tu pedido.</p>
+          </article>
         </div>
-        <div style="margin-top:36px"><a class="home-button" href="tienda.html">Ir a la tienda</a></div>
       </div>
     </section>
 
-    <section class="home-cta">
-      <div class="home-cta-inner">
-        <span class="home-kicker">Selección de temporada</span>
-        <h2 class="home-title">Tu estilo.<br><em>Tu elección.</em></h2>
-        <p class="home-copy">Explora nuestra tienda de ropa y encuentra prendas que conecten con tu manera de vestir.</p>
-        <a class="home-button" href="tienda.html">Ir a la tienda</a>
+    <!-- CTA -->
+    <section class="u-cta">
+      <div class="u-cta-inner u-reveal">
+        <span class="u-kicker">Hernández &amp; Romero</span>
+        <h2 class="u-h2">Viste tu<br><em>identidad.</em></h2>
+        <p>Encuentra tu próxima elección en la tienda o cotiza camisas sublimadas por encargo con HR Print.</p>
+        <a class="u-btn u-btn--yellow" href="tienda.html">Ir a la tienda</a>
       </div>
     </section>
   </main>
 
-  <div data-layout="footer"></div>
-  <script src="layouts/layouts.js" defer></script>
+  <!-- FOOTER -->
+  <footer class="u-footer">
+    <div class="u-wrap u-footer-top">
+      <div class="u-footer-brand">
+        <div class="u-logo u-logo--light">H&amp;R<span>Hernández &amp; Romero</span></div>
+        <p>Tienda de ropa en El Salvador. Prendas listas para usar y sublimación de camisas por encargo con HR Print.</p>
+      </div>
+      <div class="u-footer-col">
+        <h4>Tienda</h4>
+        <a href="tienda.html">Ropa casual</a>
+        <a href="tienda.html">Prendas esenciales</a>
+        <a href="tienda.html">Estilo urbano</a>
+        <a href="novedades.html">Novedades</a>
+      </div>
+      <div class="u-footer-col">
+        <h4>Servicios</h4>
+        <a href="education.html">H&amp;R Education</a>
+        <a href="sedes.html#hr-print">HR Print</a>
+        <a href="sedes.html">Sedes y horarios</a>
+        <a href="contacto.html">Contacto</a>
+      </div>
+      <div class="u-footer-col">
+        <h4>Contacto</h4>
+        <a href="contacto.html">Escríbenos</a>
+        <span>El Salvador</span>
+        <span>Lun – Sáb</span>
+      </div>
+    </div>
+    <div class="u-footer-bottom">
+      <div class="u-wrap">© <span id="year"></span> Hernández &amp; Romero · Tienda de ropa</div>
+    </div>
+  </footer>
+
   <script>
     (function () {
-      "use strict";
-      var carousel = document.querySelector('.hero-carousel');
-      if (!carousel) return;
-      var slides = Array.prototype.slice.call(carousel.querySelectorAll('.hero-slide'));
-      var dots = Array.prototype.slice.call(document.querySelectorAll('.hero-dot'));
-      var previous = document.querySelector('.hero-prev');
-      var next = document.querySelector('.hero-next');
-      var current = 0;
-      var timer = null;
-      if (!slides.length) return;
+      /* Nav móvil */
+      var burger = document.querySelector('.u-burger');
+      if (burger) {
+        burger.addEventListener('click', function () {
+          var open = document.body.classList.toggle('nav-open');
+          burger.setAttribute('aria-expanded', open ? 'true' : 'false');
+        });
+      }
 
-      function showSlide(index) {
-        current = (index + slides.length) % slides.length;
-        slides.forEach(function (slide, i) {
-          var active = i === current;
-          slide.classList.toggle('is-active', active);
-          slide.setAttribute('aria-hidden', active ? 'false' : 'true');
+      /* Carrusel */
+      var slides = Array.prototype.slice.call(document.querySelectorAll('.u-hero-slide'));
+      var dots = Array.prototype.slice.call(document.querySelectorAll('.u-dot'));
+      var prev = document.querySelector('.u-prev');
+      var next = document.querySelector('.u-next');
+      var index = 0, timer = null;
+
+      function show(i) {
+        index = (i + slides.length) % slides.length;
+        slides.forEach(function (s, n) {
+          s.classList.toggle('is-active', n === index);
+          s.setAttribute('aria-hidden', n === index ? 'false' : 'true');
         });
-        dots.forEach(function (dot, i) {
-          dot.setAttribute('aria-current', i === current ? 'true' : 'false');
+        dots.forEach(function (d, n) {
+          d.setAttribute('aria-current', n === index ? 'true' : 'false');
         });
       }
-      function stop() { if (timer) { window.clearInterval(timer); timer = null; } }
-      function start() {
+      function play() {
         stop();
-        if (slides.length < 2) return;
-        timer = window.setInterval(function () { showSlide(current + 1); }, 6000);
+        if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+          timer = setInterval(function () { show(index + 1); }, 6500);
+        }
       }
-      if (previous) previous.addEventListener('click', function () { showSlide(current - 1); start(); });
-      if (next) next.addEventListener('click', function () { showSlide(current + 1); start(); });
-      dots.forEach(function (dot, index) { dot.addEventListener('click', function () { showSlide(index); start(); }); });
-      document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
-      showSlide(0);
-      start();
+      function stop() { if (timer) { clearInterval(timer); timer = null; } }
+
+      if (slides.length) {
+        show(0);
+        play();
+        if (prev) prev.addEventListener('click', function () { show(index - 1); play(); });
+        if (next) next.addEventListener('click', function () { show(index + 1); play(); });
+        dots.forEach(function (d, n) {
+          d.addEventListener('click', function () { show(n); play(); });
+        });
+      }
+
+      /* Reveal */
+      var reveals = document.querySelectorAll('.u-reveal');
+      if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+          });
+        }, { threshold: 0.08 });
+        reveals.forEach(function (el) { io.observe(el); });
+      } else {
+        reveals.forEach(function (el) { el.classList.add('is-in'); });
+      }
+
+      document.getElementById('year').textContent = new Date().getFullYear();
     })();
   </script>
 </body>
