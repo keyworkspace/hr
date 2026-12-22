@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
@@ -14,375 +15,1488 @@
 
   <style>
     html { scroll-behavior: smooth; scroll-padding-top: 100px; }
+
     .directory-page {
-      --navy:#06315D; --navy-dark:#042240; --yellow:#F6B715;
-      --teal:#0D9B9A; --cyan:#00C7C2; --ink:#102D49;
-      --muted:#586B7D; --line:#DCE4EA; --soft:#F3F6F8;
-      --white:#fff; --font:"Plus Jakarta Sans",Arial,sans-serif;
-      box-sizing:border-box; width:100%; overflow:hidden;
-      color:var(--ink); background:var(--white);
-      font-family:var(--font); font-size:15px; line-height:1.7;
+      --navy:#06315D;
+      --navy-dark:#042240;
+      --yellow:#F6B715;
+      --teal:#0D9B9A;
+      --cyan:#00C7C2;
+      --ink:#102D49;
+      --muted:#586B7D;
+      --line:#DCE4EA;
+      --soft:#F3F6F8;
+      --white:#fff;
+      --font:"Plus Jakarta Sans",Arial,sans-serif;
+
+      box-sizing:border-box;
+      width:100%;
+      overflow:hidden;
+      color:var(--ink);
+      background:var(--white);
+      font-family:var(--font);
+      font-size:15px;
+      line-height:1.7;
     }
-    .directory-page *, .directory-page *::before, .directory-page *::after { box-sizing:border-box; }
-    .directory-page a { color:inherit; text-decoration:none; }
-    .directory-page .container { width:min(1120px,calc(100% - 44px)); margin:auto; }
-    .directory-page .hero { position:relative; overflow:hidden; padding:94px 0 78px; color:#fff; background:var(--navy); }
-    .directory-page .hero::before,.directory-page .hero::after { content:""; position:absolute; border:1px solid rgba(0,199,194,.25); border-radius:50%; pointer-events:none; }
-    .directory-page .hero::before { width:510px;height:510px;right:-160px;top:-230px; }
-    .directory-page .hero::after { width:330px;height:330px;right:-70px;bottom:-210px;border-color:rgba(246,183,21,.3); }
-    .directory-page .hero-content { position:relative; z-index:1; max-width:760px; }
-    .directory-page .eyebrow { display:inline-flex; align-items:center; gap:10px; margin-bottom:20px; color:var(--cyan); font-size:11px; font-weight:800; letter-spacing:1.5px; text-transform:uppercase; }
-    .directory-page .eyebrow::before { content:""; width:24px;height:3px;background:var(--yellow);border-radius:5px; }
-    .directory-page h1 { max-width:720px; margin:0 0 18px; color:#fff; font-size:clamp(38px,6vw,66px); line-height:1.08; letter-spacing:-2.5px; font-weight:800; }
-    .directory-page h1 span { color:var(--yellow); }
-    .directory-page .hero p { max-width:650px; margin:0; color:#DCE7F0; font-size:15px; line-height:1.9; }
-    .directory-page .hero-links { display:flex;flex-wrap:wrap;gap:12px;margin-top:28px; }
-    .directory-page .btn { display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 19px;border-radius:7px;font-size:12px;font-weight:800;transition:.2s ease; }
-    .directory-page .btn-primary { background:var(--yellow);color:var(--navy); }
-    .directory-page .btn-primary:hover { background:var(--cyan);transform:translateY(-2px); }
-    .directory-page .btn-light { border:1px solid rgba(255,255,255,.65);color:#fff; }
-    .directory-page .btn-light:hover { background:#fff;color:var(--navy); }
-    .directory-page .quickbar { background:var(--yellow);border-bottom:4px solid var(--teal); }
-    .directory-page .quickbar-inner { display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:12px 30px;padding:14px 0;color:var(--navy);font-size:11px;font-weight:800;letter-spacing:.5px; }
-    .directory-page .quickbar-item { display:flex;align-items:center;gap:9px; }
-    .directory-page .quickbar-item::before { content:"";width:7px;height:7px;border-radius:50%;background:var(--navy); }
-    .directory-page .section { padding:76px 0; }
-    .directory-page .section-muted { background:var(--soft); }
-    .directory-page .section-kicker { margin-bottom:10px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:1.5px;text-transform:uppercase; }
-    .directory-page .section-title { margin:0;color:var(--navy);font-size:clamp(29px,4vw,43px);line-height:1.17;letter-spacing:-1.5px;font-weight:800; }
-    .directory-page .section-intro { max-width:700px;margin:13px 0 0;color:var(--muted);font-size:14px;line-height:1.85; }
 
-    .directory-page .location-card { max-width: 470px; margin: 36px auto 0; padding: 26px 26px 34px; border: 1px solid var(--line); border-top: 4px solid var(--navy); border-radius: 14px; background: #fff; box-shadow: 0 14px 38px rgba(6,49,93,.08); text-align: center; }
-    .directory-page .location-card-media { width: 100%; aspect-ratio: 4 / 3; margin-bottom: 22px; overflow: hidden; border-radius: 12px; background: var(--soft); }
-    .directory-page .location-card-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
-    .directory-page .location-card h3 { margin: 0 0 10px; color: var(--navy); font-size: 25px; font-weight: 800; letter-spacing: -.6px; line-height: 1.25; }
-    .directory-page .location-card-status { display: flex; justify-content: center; margin-bottom: 14px; }
-    .directory-page .location-card-address { margin: 0 0 4px; color: var(--navy); font-size: 14px; font-weight: 600; line-height: 1.6; }
-    .directory-page .location-card-phone { margin: 14px 0 0; color: var(--ink); font-size: 13px; font-weight: 700; }
-    .directory-page .location-card-phone a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--yellow); }
-    .directory-page .location-card-facts { display: grid; gap: 6px; margin: 20px 0 0; padding-top: 16px; border-top: 1px solid var(--line); color: var(--muted); font-size: 11px; font-weight: 600; line-height: 1.65; }
-    .directory-page .location-card-facts strong { color: var(--navy); font-weight: 800; }
-    .directory-page .location-card-map { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 30px; margin-top: 24px; border: 2px solid var(--navy); border-radius: 999px; color: var(--navy); font-size: 12px; font-weight: 800; letter-spacing: .4px; transition: background .2s ease, color .2s ease; }
-    .directory-page .location-card-map:hover { background: var(--navy); color: #fff; }
-    .directory-page .location-card-map:focus-visible { outline: 2px solid var(--yellow); outline-offset: 4px; }
+    .directory-page *,
+    .directory-page *::before,
+    .directory-page *::after {
+      box-sizing:border-box;
+    }
 
-    .directory-page .directory-heading { display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:26px; }
-    .directory-page .directory-count { flex-shrink:0;color:var(--muted);font-size:11px;font-weight:700; }
-    .directory-page .department-list { border-top:1px solid var(--line); }
-    .directory-page .department { display:grid;grid-template-columns:66px minmax(0,1fr) minmax(210px,.62fr);gap:24px;align-items:start;padding:28px 8px;border-bottom:1px solid var(--line); }
-    .directory-page .department-number { display:flex;align-items:center;justify-content:center;width:48px;height:48px;border-radius:8px;background:var(--navy);color:var(--yellow);font-size:15px;font-weight:800; }
-    .directory-page .department h3 { margin:0 0 7px;color:var(--navy);font-size:20px;line-height:1.35;font-weight:800; }
-    .directory-page .department .unit-type { display:block;margin-bottom:8px;color:var(--teal);font-size:10px;font-weight:800;letter-spacing:1px;text-transform:uppercase; }
-    .directory-page .department p { max-width:650px;margin:0;color:var(--muted);font-size:13px;line-height:1.85; }
-    .directory-page .department-meta { display:grid;gap:12px;padding-left:22px;border-left:2px solid #E8EEF2; }
-    .directory-page .meta-label { display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase; }
-    .directory-page .meta-value { display:block;color:var(--navy);font-size:12px;font-weight:800;line-height:1.6; }
-    .directory-page .meta-value a { color:var(--teal);text-decoration:underline;text-underline-offset:3px; }
-    .directory-page .notice { margin-top:22px;padding:17px 20px;border-radius:7px;background:#EAF5F5;border-left:4px solid var(--teal);color:#315765;font-size:12px;line-height:1.8; }
-    .directory-page .notice strong { color:var(--navy); }
+    .directory-page a {
+      color:inherit;
+      text-decoration:none;
+    }
 
-    .directory-page .contact-section { background: #F8FAFC; padding: 68px 0 78px; border-top: 1px solid var(--line); }
-    .directory-page .contact-heading { margin: 0 0 46px; color: var(--navy); font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -1px; text-align: center; line-height: 1.15; }
-    .directory-page .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 36px; align-items: start; text-align: center; }
-    .directory-page .contact-item { display: flex; flex-direction: column; align-items: center; padding: 0 8px; }
-    .directory-page .contact-icon { width: 52px; height: 52px; margin-bottom: 18px; display: grid; place-items: center; color: var(--navy); }
-    .directory-page .contact-icon.is-blue { color: #2E9BD6; }
-    .directory-page .contact-icon svg { width: 100%; height: 100%; display: block; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-    .directory-page .contact-item h3 { margin: 0 0 10px; color: #5B6B7C; font-size: 14px; font-weight: 500; line-height: 1.4; }
-    .directory-page .contact-phone { margin: 0; color: #334155; font-size: 14px; font-weight: 800; line-height: 1.55; }
-    .directory-page .contact-phone a { color: inherit; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--yellow); }
-    .directory-page .contact-address { margin: 12px 0 0; color: #64748B; font-size: 13px; font-weight: 400; line-height: 1.65; max-width: 300px; }
-    .directory-page .contact-note { margin: 6px 0 0; color: #64748B; font-size: 12px; line-height: 1.6; }
+    .directory-page .container {
+      width:min(1120px,calc(100% - 44px));
+      margin:auto;
+    }
 
-    .directory-page .status-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 4px; font-size: 10px; font-weight: 800; letter-spacing: 0.6px; line-height: 1.2; text-transform: uppercase; white-space: nowrap; vertical-align: middle; }
-    .directory-page .status-badge::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; flex-shrink: 0; animation: status-pulse 2s ease-in-out infinite; }
-    .directory-page .status-badge.open { background: #E8F5E9; color: #1B5E20; }
-    .directory-page .status-badge.soon { background: #FFF3CD; color: #8A6100; }
-    .directory-page .status-badge.closed { background: #FFEBEE; color: #B71C1C; }
-    @keyframes status-pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    .directory-page .hero {
+      position:relative;
+      overflow:hidden;
+      padding:94px 0 78px;
+      color:#fff;
+      background:var(--navy);
+    }
 
-    .directory-page .closing { padding:45px 0;background:var(--navy-dark);color:#fff; }
-    .directory-page .closing-inner { display:flex;justify-content:space-between;align-items:center;gap:25px; }
-    .directory-page .closing h2 { margin:0 0 6px;color:#fff;font-size:23px;font-weight:800; }
-    .directory-page .closing p { margin:0;color:#C8D7E4;font-size:12px; }
+    .directory-page .hero::before,
+    .directory-page .hero::after {
+      content:"";
+      position:absolute;
+      border:1px solid rgba(0,199,194,.25);
+      border-radius:50%;
+      pointer-events:none;
+    }
 
-    @media(max-width:900px) { .directory-page .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 38px 24px; } }
+    .directory-page .hero::before {
+      width:510px;
+      height:510px;
+      right:-160px;
+      top:-230px;
+    }
+
+    .directory-page .hero::after {
+      width:330px;
+      height:330px;
+      right:-70px;
+      bottom:-210px;
+      border-color:rgba(246,183,21,.3);
+    }
+
+    .directory-page .hero-content {
+      position:relative;
+      z-index:1;
+      max-width:760px;
+    }
+
+    .directory-page .eyebrow {
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:20px;
+      color:var(--cyan);
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .directory-page .eyebrow::before {
+      content:"";
+      width:24px;
+      height:3px;
+      background:var(--yellow);
+      border-radius:5px;
+    }
+
+    .directory-page h1 {
+      max-width:720px;
+      margin:0 0 18px;
+      color:#fff;
+      font-size:clamp(38px,6vw,66px);
+      line-height:1.08;
+      letter-spacing:-2.5px;
+      font-weight:800;
+    }
+
+    .directory-page h1 span {
+      color:var(--yellow);
+    }
+
+    .directory-page .hero p {
+      max-width:650px;
+      margin:0;
+      color:#DCE7F0;
+      font-size:15px;
+      line-height:1.9;
+    }
+
+    .directory-page .hero-links {
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:28px;
+    }
+
+    .directory-page .btn {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:46px;
+      padding:0 19px;
+      border-radius:7px;
+      font-size:12px;
+      font-weight:800;
+      transition:.2s ease;
+    }
+
+    .directory-page .btn-primary {
+      background:var(--yellow);
+      color:var(--navy);
+    }
+
+    .directory-page .btn-primary:hover {
+      background:var(--cyan);
+      transform:translateY(-2px);
+    }
+
+    .directory-page .btn-light {
+      border:1px solid rgba(255,255,255,.65);
+      color:#fff;
+    }
+
+    .directory-page .btn-light:hover {
+      background:#fff;
+      color:var(--navy);
+    }
+
+    .directory-page .quickbar {
+      background:var(--yellow);
+      border-bottom:4px solid var(--teal);
+    }
+
+    .directory-page .quickbar-inner {
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      flex-wrap:wrap;
+      gap:12px 30px;
+      padding:14px 0;
+      color:var(--navy);
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.5px;
+    }
+
+    .directory-page .quickbar-item {
+      display:flex;
+      align-items:center;
+      gap:9px;
+    }
+
+    .directory-page .quickbar-item::before {
+      content:"";
+      width:7px;
+      height:7px;
+      border-radius:50%;
+      background:var(--navy);
+    }
+
+    .directory-page .section {
+      padding:76px 0;
+    }
+
+    .directory-page .section-muted {
+      background:var(--soft);
+    }
+
+    .directory-page .section-kicker {
+      margin-bottom:10px;
+      color:var(--teal);
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:1.5px;
+      text-transform:uppercase;
+    }
+
+    .directory-page .section-title {
+      margin:0;
+      color:var(--navy);
+      font-size:clamp(29px,4vw,43px);
+      line-height:1.17;
+      letter-spacing:-1.5px;
+      font-weight:800;
+    }
+
+    .directory-page .section-intro {
+      max-width:700px;
+      margin:13px 0 0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.85;
+    }
+
+    .directory-page .location-card {
+      max-width:470px;
+      margin:36px auto 0;
+      padding:26px 26px 34px;
+      border:1px solid var(--line);
+      border-top:4px solid var(--navy);
+      border-radius:14px;
+      background:#fff;
+      box-shadow:0 14px 38px rgba(6,49,93,.08);
+      text-align:center;
+    }
+
+    .directory-page .location-card-media {
+      width:100%;
+      aspect-ratio:4 / 3;
+      margin-bottom:22px;
+      overflow:hidden;
+      border-radius:12px;
+      background:var(--soft);
+    }
+
+    .directory-page .location-card-media img {
+      display:block;
+      width:100%;
+      height:100%;
+      object-fit:cover;
+    }
+
+    .directory-page .location-card h3 {
+      margin:0 0 10px;
+      color:var(--navy);
+      font-size:25px;
+      font-weight:800;
+      letter-spacing:-.6px;
+      line-height:1.25;
+    }
+
+    .directory-page .location-card-status {
+      display:flex;
+      justify-content:center;
+      margin-bottom:14px;
+    }
+
+    .directory-page .location-card-address {
+      margin:0 0 4px;
+      color:var(--navy);
+      font-size:14px;
+      font-weight:600;
+      line-height:1.6;
+    }
+
+    .directory-page .location-card-phone {
+      margin:14px 0 0;
+      color:var(--ink);
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .directory-page .location-card-phone a {
+      color:inherit;
+      text-decoration:underline;
+      text-underline-offset:3px;
+      text-decoration-color:var(--yellow);
+    }
+
+    .directory-page .location-card-facts {
+      display:grid;
+      gap:6px;
+      margin:20px 0 0;
+      padding-top:16px;
+      border-top:1px solid var(--line);
+      color:var(--muted);
+      font-size:11px;
+      font-weight:600;
+      line-height:1.65;
+    }
+
+    .directory-page .location-card-facts strong {
+      color:var(--navy);
+      font-weight:800;
+    }
+
+    .directory-page .location-card-map {
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:44px;
+      padding:0 30px;
+      margin-top:24px;
+      border:2px solid var(--navy);
+      border-radius:999px;
+      color:var(--navy);
+      font-size:12px;
+      font-weight:800;
+      letter-spacing:.4px;
+      transition:background .2s ease,color .2s ease;
+    }
+
+    .directory-page .location-card-map:hover {
+      background:var(--navy);
+      color:#fff;
+    }
+
+    .directory-page .location-card-map:focus-visible {
+      outline:2px solid var(--yellow);
+      outline-offset:4px;
+    }
+
+    .directory-page .directory-heading {
+      display:flex;
+      justify-content:space-between;
+      align-items:end;
+      gap:24px;
+      margin-bottom:26px;
+    }
+
+    .directory-page .directory-count {
+      flex-shrink:0;
+      color:var(--muted);
+      font-size:11px;
+      font-weight:700;
+    }
+
+    .directory-page .department-list {
+      border-top:1px solid var(--line);
+    }
+
+    .directory-page .department {
+      display:grid;
+      grid-template-columns:66px minmax(0,1fr) minmax(210px,.62fr);
+      gap:24px;
+      align-items:start;
+      padding:28px 8px;
+      border-bottom:1px solid var(--line);
+    }
+
+    .directory-page .department-number {
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      width:48px;
+      height:48px;
+      border-radius:8px;
+      background:var(--navy);
+      color:var(--yellow);
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .directory-page .department h3 {
+      margin:0 0 7px;
+      color:var(--navy);
+      font-size:20px;
+      line-height:1.35;
+      font-weight:800;
+    }
+
+    .directory-page .department .unit-type {
+      display:block;
+      margin-bottom:8px;
+      color:var(--teal);
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .directory-page .department p {
+      max-width:650px;
+      margin:0;
+      color:var(--muted);
+      font-size:13px;
+      line-height:1.85;
+    }
+
+    .directory-page .department-meta {
+      display:grid;
+      gap:12px;
+      padding-left:22px;
+      border-left:2px solid #E8EEF2;
+    }
+
+    .directory-page .meta-label {
+      display:block;
+      color:var(--muted);
+      font-size:9px;
+      font-weight:800;
+      letter-spacing:1px;
+      text-transform:uppercase;
+    }
+
+    .directory-page .meta-value {
+      display:block;
+      color:var(--navy);
+      font-size:12px;
+      font-weight:800;
+      line-height:1.6;
+    }
+
+    .directory-page .meta-value a {
+      color:var(--teal);
+      text-decoration:underline;
+      text-underline-offset:3px;
+    }
+
+    .directory-page .notice {
+      margin-top:22px;
+      padding:17px 20px;
+      border-radius:7px;
+      background:#EAF5F5;
+      border-left:4px solid var(--teal);
+      color:#315765;
+      font-size:12px;
+      line-height:1.8;
+    }
+
+    .directory-page .notice strong {
+      color:var(--navy);
+    }
+
+    .directory-page .contact-section {
+      background:#F8FAFC;
+      padding:68px 0 78px;
+      border-top:1px solid var(--line);
+    }
+
+    .directory-page .contact-heading {
+      margin:0 0 46px;
+      color:var(--navy);
+      font-size:clamp(28px,3.6vw,40px);
+      font-weight:800;
+      letter-spacing:-1px;
+      text-align:center;
+      line-height:1.15;
+    }
+
+    .directory-page .contact-grid {
+      display:grid;
+      grid-template-columns:repeat(3,minmax(0,1fr));
+      gap:48px 36px;
+      align-items:start;
+      text-align:center;
+    }
+
+    .directory-page .contact-item {
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      padding:0 8px;
+    }
+
+    .directory-page .contact-icon {
+      width:52px;
+      height:52px;
+      margin-bottom:18px;
+      display:grid;
+      place-items:center;
+      color:var(--navy);
+    }
+
+    .directory-page .contact-icon.is-blue {
+      color:#2E9BD6;
+    }
+
+    .directory-page .contact-icon svg {
+      width:100%;
+      height:100%;
+      display:block;
+      stroke:currentColor;
+      fill:none;
+      stroke-width:2;
+      stroke-linecap:round;
+      stroke-linejoin:round;
+    }
+
+    .directory-page .contact-item h3 {
+      margin:0 0 10px;
+      color:#5B6B7C;
+      font-size:14px;
+      font-weight:500;
+      line-height:1.4;
+    }
+
+    .directory-page .contact-phone {
+      margin:0;
+      color:#334155;
+      font-size:14px;
+      font-weight:800;
+      line-height:1.55;
+    }
+
+    .directory-page .contact-phone a {
+      color:inherit;
+      text-decoration:underline;
+      text-underline-offset:3px;
+      text-decoration-color:var(--yellow);
+    }
+
+    .directory-page .contact-address {
+      margin:12px 0 0;
+      color:#64748B;
+      font-size:13px;
+      font-weight:400;
+      line-height:1.65;
+      max-width:300px;
+    }
+
+    .directory-page .contact-note {
+      margin:6px 0 0;
+      color:#64748B;
+      font-size:12px;
+      line-height:1.6;
+    }
+
+    .directory-page .status-badge {
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:4px 9px;
+      border-radius:4px;
+      font-size:10px;
+      font-weight:800;
+      letter-spacing:.6px;
+      line-height:1.5;
+      text-transform:uppercase;
+      white-space:normal;
+      vertical-align:middle;
+    }
+
+    .directory-page .status-badge::before {
+      content:"";
+      width:6px;
+      height:6px;
+      border-radius:50%;
+      background:currentColor;
+      flex-shrink:0;
+      animation:status-pulse 2s ease-in-out infinite;
+    }
+
+    .directory-page .status-badge.open {
+      background:#E8F5E9;
+      color:#1B5E20;
+    }
+
+    .directory-page .status-badge.soon {
+      background:#FFF3CD;
+      color:#8A6100;
+    }
+
+    .directory-page .status-badge.closed {
+      background:#FFEBEE;
+      color:#B71C1C;
+    }
+
+    @keyframes status-pulse {
+      0%,100% { opacity:1; }
+      50% { opacity:.55; }
+    }
+
+    .directory-page .closing {
+      padding:45px 0;
+      background:var(--navy-dark);
+      color:#fff;
+    }
+
+    .directory-page .closing-inner {
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:25px;
+    }
+
+    .directory-page .closing h2 {
+      margin:0 0 6px;
+      color:#fff;
+      font-size:23px;
+      font-weight:800;
+    }
+
+    .directory-page .closing p {
+      margin:0;
+      color:#C8D7E4;
+      font-size:12px;
+    }
+
+    @media(max-width:900px) {
+      .directory-page .contact-grid {
+        grid-template-columns:repeat(2,minmax(0,1fr));
+        gap:38px 24px;
+      }
+    }
+
     @media(max-width:800px) {
-      .directory-page .department { grid-template-columns:54px minmax(0,1fr);gap:16px; }
-      .directory-page .department-meta { grid-column:2;padding:14px 0 0;border-left:0;border-top:1px solid #E8EEF2;grid-template-columns:repeat(2,minmax(0,1fr)); }
+      .directory-page .department {
+        grid-template-columns:54px minmax(0,1fr);
+        gap:16px;
+      }
+
+      .directory-page .department-meta {
+        grid-column:2;
+        padding:14px 0 0;
+        border-left:0;
+        border-top:1px solid #E8EEF2;
+        grid-template-columns:repeat(2,minmax(0,1fr));
+      }
     }
+
     @media(max-width:600px) {
-      .directory-page .container { width:calc(100% - 34px); }
-      .directory-page .hero { padding:76px 0 64px; }
-      .directory-page h1 { letter-spacing:-1.5px; }
-      .directory-page .section { padding:58px 0; }
-      .directory-page .location-card { padding:20px 18px 28px; margin-top:28px; }
-      .directory-page .location-card h3 { font-size:22px; }
-      .directory-page .contact-section { padding:52px 0 60px; }
-      .directory-page .contact-grid { grid-template-columns: 1fr; gap: 34px; }
-      .directory-page .directory-heading { display:block; }
-      .directory-page .directory-count { display:block;margin-top:10px; }
-      .directory-page .department { padding:23px 0; }
-      .directory-page .department h3 { font-size:18px; }
-      .directory-page .department-meta { grid-template-columns:1fr; }
-      .directory-page .closing-inner { align-items:flex-start;flex-direction:column; }
-      .directory-page .hero-links { flex-direction:column;align-items:stretch; }
+      .directory-page .container {
+        width:calc(100% - 34px);
+      }
+
+      .directory-page .hero {
+        padding:76px 0 64px;
+      }
+
+      .directory-page h1 {
+        letter-spacing:-1.5px;
+      }
+
+      .directory-page .section {
+        padding:58px 0;
+      }
+
+      .directory-page .location-card {
+        padding:20px 18px 28px;
+        margin-top:28px;
+      }
+
+      .directory-page .location-card h3 {
+        font-size:22px;
+      }
+
+      .directory-page .contact-section {
+        padding:52px 0 60px;
+      }
+
+      .directory-page .contact-grid {
+        grid-template-columns:1fr;
+        gap:34px;
+      }
+
+      .directory-page .directory-heading {
+        display:block;
+      }
+
+      .directory-page .directory-count {
+        display:block;
+        margin-top:10px;
+      }
+
+      .directory-page .department {
+        padding:23px 0;
+      }
+
+      .directory-page .department h3 {
+        font-size:18px;
+      }
+
+      .directory-page .department-meta {
+        grid-template-columns:1fr;
+      }
+
+      .directory-page .closing-inner {
+        align-items:flex-start;
+        flex-direction:column;
+      }
+
+      .directory-page .hero-links {
+        flex-direction:column;
+        align-items:stretch;
+      }
     }
-    @media (prefers-reduced-motion: reduce) { .directory-page .status-badge::before { animation: none; } }
+
+    @media(prefers-reduced-motion:reduce) {
+      .directory-page .status-badge::before {
+        animation:none;
+      }
+    }
   </style>
 </head>
 
 <body data-page="sedes">
+
   <div data-layout="header"></div>
 
   <main id="main-content" class="directory-page">
+
+    <!-- HERO -->
     <section class="hero">
       <div class="container">
         <div class="hero-content">
-          <div class="eyebrow">Hernández &amp; Romero · Directorio institucional</div>
-          <h1>Sedes, departamentos y <span>atención.</span></h1>
-          <p>Conoce dónde se desarrolla nuestra atención presencial, qué gestiona cada departamento y cuáles son los horarios y canales disponibles para comunicarte con H&amp;R.</p>
-          <div class="hero-links">
-            <a class="btn btn-primary" href="#directorio">Consultar directorio</a>
-            <a class="btn btn-light" href="tienda.html">Visitar tienda en línea ↗</a>
+
+          <div class="eyebrow">
+            Hernández &amp; Romero · Directorio institucional
           </div>
+
+          <h1>
+            Sedes, departamentos y <span>atención.</span>
+          </h1>
+
+          <p>
+            Conoce dónde se desarrolla nuestra atención presencial,
+            qué gestiona cada departamento y cuáles son los horarios
+            y canales disponibles para comunicarte con H&amp;R.
+          </p>
+
+          <div class="hero-links">
+            <a class="btn btn-primary" href="#directorio">
+              Consultar directorio
+            </a>
+
+            <a class="btn btn-light" href="tienda.html">
+              Visitar tienda en línea ↗
+            </a>
+          </div>
+
         </div>
       </div>
     </section>
 
+    <!-- RESUMEN DE HORARIOS -->
     <div class="quickbar" aria-label="Resumen de horarios">
       <div class="container quickbar-inner">
-        <span class="quickbar-item">Sede Central: todos los días, 8:00 a. m. – 4:00 p. m.</span>
-        <span class="quickbar-item">Colecturía: L–V 2:00–4:00 p. m. · S–D 9:00 a. m.–2:00 p. m.</span>
-        <span class="quickbar-item">Tienda en línea: 24/7</span>
+
+        <span class="quickbar-item">
+          Sede Central: todos los días, 8:00 a. m. – 4:00 p. m.
+        </span>
+
+        <span class="quickbar-item">
+          Colecturía: L–V 9:00 a. m. – 2:00 p. m. ·
+          S–D 9:00 a. m. – 12:00 m.
+        </span>
+
+        <span class="quickbar-item">
+          Tienda en línea: 24/7
+        </span>
+
       </div>
     </div>
 
+    <!-- SEDE CENTRAL -->
     <section class="section" id="sede-central">
       <div class="container">
+
         <div class="section-kicker">Nuestra ubicación</div>
+
         <h2 class="section-title">Sede Central</h2>
-        <p class="section-intro">La Sede Central concentra la atención presencial y la coordinación de los servicios de H&amp;R. En este espacio se encuentran las áreas de atención al cliente, gestión administrativa y sublimación por encargo.</p>
+
+        <p class="section-intro">
+          La Sede Central concentra la atención presencial y la
+          coordinación de los servicios de H&amp;R. En este espacio
+          se encuentran las áreas de atención al cliente, gestión
+          administrativa y sublimación por encargo.
+        </p>
 
         <div class="location-card">
+
           <div class="location-card-media">
-            <img src="assets/ubi.jpg" alt="Sede Central de Hernández & Romero en Guatajiagua, El Salvador" loading="lazy">
+            <img
+              src="assets/ubi.jpg"
+              alt="Sede Central de Hernández & Romero en Guatajiagua, El Salvador"
+              loading="lazy"
+            >
           </div>
+
           <h3>Sede Central</h3>
-          <div class="location-card-status"><span data-schedule="sede-central"></span></div>
-          <p class="location-card-address">Carr. Guatajiagua – Yamabal<br>Guatajiagua, El Salvador</p>
-          <p class="location-card-phone">Tel. <a href="tel:+50376787198">7678–7198</a></p>
-          <div class="location-card-facts">
-            <span><strong>Horario general:</strong> todos los días, 8:00 a. m. – 4:00 p. m.</span>
-            <span><strong>Áreas de atención:</strong> Ventas, Colecturía y HR Print</span>
-            <span><strong>Modalidad:</strong> atención presencial</span>
+
+          <div class="location-card-status">
+            <span data-schedule="sede-central"></span>
           </div>
-          <a class="location-card-map" href="https://maps.app.goo.gl/gLkBjg7V4zRGky1u5" target="_blank" rel="noopener noreferrer">Ver mapa</a>
+
+          <p class="location-card-address">
+            Carr. Guatajiagua – Yamabal<br>
+            Guatajiagua, El Salvador
+          </p>
+
+          <p class="location-card-phone">
+            Tel.
+            <a href="tel:+50376787198">7678–7198</a>
+          </p>
+
+          <div class="location-card-facts">
+
+            <span>
+              <strong>Horario general:</strong>
+              todos los días, 8:00 a. m. – 4:00 p. m.
+            </span>
+
+            <span>
+              <strong>Áreas de atención:</strong>
+              Ventas, Colecturía y HR Print
+            </span>
+
+            <span>
+              <strong>Modalidad:</strong>
+              atención presencial
+            </span>
+
+          </div>
+
+          <a
+            class="location-card-map"
+            href="https://maps.app.goo.gl/gLkBjg7V4zRGky1u5"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Ver mapa
+          </a>
+
         </div>
       </div>
     </section>
 
+    <!-- DIRECTORIO -->
     <section class="section section-muted" id="directorio">
       <div class="container">
+
         <div class="directory-heading">
+
           <div>
-            <div class="section-kicker">Organización y servicios</div>
-            <h2 class="section-title">Directorio de departamentos</h2>
-            <p class="section-intro">Consulta las funciones y los horarios de las áreas que atienden tus solicitudes.</p>
+            <div class="section-kicker">
+              Organización y servicios
+            </div>
+
+            <h2 class="section-title">
+              Directorio de departamentos
+            </h2>
+
+            <p class="section-intro">
+              Consulta las funciones y los horarios de las áreas
+              que atienden tus solicitudes.
+            </p>
           </div>
-          <span class="directory-count">H&amp;R · Sede Central</span>
+
+          <span class="directory-count">
+            H&amp;R · Sede Central
+          </span>
+
         </div>
 
         <div class="department-list">
+
+          <!-- VENTAS -->
           <article class="department" id="ventas">
+
             <div class="department-number">01</div>
+
             <div>
-              <span class="unit-type">Atención al cliente y comercialización</span>
+              <span class="unit-type">
+                Atención al cliente y comercialización
+              </span>
+
               <h3>Área de Ventas</h3>
-              <p>Brinda atención a clientes interesados en nuestras prendas. Orienta sobre ropa, tallas y disponibilidad; recibe solicitudes de compra y apoya la coordinación inicial de los pedidos realizados en la Sede Central.</p>
+
+              <p>
+                Brinda atención a clientes interesados en nuestras prendas.
+                Orienta sobre ropa, tallas y disponibilidad; recibe solicitudes
+                de compra y apoya la coordinación inicial de los pedidos
+                realizados en la Sede Central.
+              </p>
             </div>
+
             <div class="department-meta">
-              <div><span class="meta-label">Estado</span><span data-schedule="ventas"></span></div>
-              <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
-              <div><span class="meta-label">Horario</span><span class="meta-value">Todos los días<br>8:00 a. m. – 4:00 p. m.</span></div>
-              <div><span class="meta-label">Atención</span><span class="meta-value">Presencial</span></div>
+
+              <div>
+                <span class="meta-label">Estado</span>
+                <span data-schedule="ventas"></span>
+              </div>
+
+              <div>
+                <span class="meta-label">Ubicación</span>
+                <span class="meta-value">Sede Central</span>
+              </div>
+
+              <div>
+                <span class="meta-label">Horario</span>
+                <span class="meta-value">
+                  Todos los días<br>
+                  8:00 a. m. – 4:00 p. m.
+                </span>
+              </div>
+
+              <div>
+                <span class="meta-label">Atención</span>
+                <span class="meta-value">Presencial</span>
+              </div>
+
             </div>
           </article>
 
+          <!-- COLECTURÍA -->
           <article class="department" id="colecturia">
+
             <div class="department-number">02</div>
+
             <div>
-              <span class="unit-type">Gestión administrativa y financiera</span>
+              <span class="unit-type">
+                Gestión administrativa y financiera
+              </span>
+
               <h3>Departamento de Colecturía</h3>
-              <p>Registra y verifica los pagos efectuados por los clientes, mantiene el control de ingresos y comprobantes, y atiende consultas relacionadas con pagos, cobros, devoluciones y reembolsos. También realiza el registro digital de los pagos reportados por el área correspondiente.</p>
+
+              <p>
+                Registra y verifica los pagos efectuados por los clientes,
+                mantiene el control de ingresos y comprobantes, y atiende
+                consultas relacionadas con pagos, cobros, devoluciones
+                y reembolsos. También realiza el registro digital de los
+                pagos reportados por el área correspondiente.
+              </p>
             </div>
+
             <div class="department-meta">
-              <div><span class="meta-label">Estado</span><span data-schedule="colecturia"></span></div>
-              <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
+
+              <div>
+                <span class="meta-label">Disponibilidad programada</span>
+                <span data-schedule="colecturia"></span>
+              </div>
+
+              <div>
+                <span class="meta-label">Ubicación</span>
+                <span class="meta-value">Sede Central</span>
+              </div>
+
               <div>
                 <span class="meta-label">Horario de servicio</span>
                 <span class="meta-value">
-                  L–V · 2:00–4:00 p. m. (presencial)<br>
-                  S–D · 9:00 a. m.–2:00 p. m. (presencial o en línea)
+                  L–V · 9:00 a. m. – 2:00 p. m.<br>
+                  S–D · 9:00 a. m. – 12:00 m.
                 </span>
               </div>
-              <div><span class="meta-label">WhatsApp</span><span class="meta-value"><a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631-4500</a></span></div>
+
+              <div>
+                <span class="meta-label">Modalidad</span>
+                <span class="meta-value">
+                  Presencial · Sede Central
+                </span>
+              </div>
+
+              <div>
+                <span class="meta-label">WhatsApp</span>
+                <span class="meta-value">
+                  <a
+                    href="https://wa.me/50376314500"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    7631-4500
+                  </a>
+                </span>
+              </div>
+
             </div>
           </article>
 
+          <!-- HR PRINT -->
           <article class="department" id="hr-print">
+
             <div class="department-number">03</div>
+
             <div>
-              <span class="unit-type">Sublimación textil y personalización</span>
+              <span class="unit-type">
+                Sublimación textil y personalización
+              </span>
+
               <h3>HR Print</h3>
-              <p>Departamento encargado de la sublimación de camisas por encargo para clientes generales y para los clientes de H&amp;R Education. No fabricamos las camisas: seleccionamos la prenda y aplicamos el diseño por sublimación. Los procesos de contratación se gestionan a través del Área de Ventas y Colecturía.</p>
+
+              <p>
+                Departamento encargado de la sublimación de camisas
+                por encargo para clientes generales y para los clientes
+                de H&amp;R Education. No fabricamos las camisas:
+                seleccionamos la prenda y aplicamos el diseño por
+                sublimación. Los procesos de contratación se gestionan
+                a través del Área de Ventas y Colecturía.
+              </p>
             </div>
+
             <div class="department-meta">
-              <div><span class="meta-label">Estado</span><span data-schedule="hr-print"></span></div>
-              <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
-              <div><span class="meta-label">Horario</span><span class="meta-value">Todos los días<br>8:00 a. m. – 4:00 p. m.</span></div>
-              <div><span class="meta-label">Teléfono / Gestión</span><span class="meta-value"><a href="tel:+50376787198">7678–7198</a> · Ventas y Colecturía</span></div>
+
+              <div>
+                <span class="meta-label">Estado</span>
+                <span data-schedule="hr-print"></span>
+              </div>
+
+              <div>
+                <span class="meta-label">Ubicación</span>
+                <span class="meta-value">Sede Central</span>
+              </div>
+
+              <div>
+                <span class="meta-label">Horario</span>
+                <span class="meta-value">
+                  Todos los días<br>
+                  8:00 a. m. – 4:00 p. m.
+                </span>
+              </div>
+
+              <div>
+                <span class="meta-label">Teléfono / Gestión</span>
+                <span class="meta-value">
+                  <a href="tel:+50376787198">7678–7198</a>
+                  · Ventas y Colecturía
+                </span>
+              </div>
+
             </div>
           </article>
+
         </div>
 
-        <div class="notice"><strong>Atención por WhatsApp fuera del horario:</strong> puedes enviar tu consulta a Colecturía al 7631-4500 en cualquier momento. Los mensajes recibidos fuera del horario de servicio podrán ser atendidos durante el siguiente período de atención. El envío de una consulta no implica atención ni respuesta inmediata fuera del horario establecido. <strong>Sábados y domingos:</strong> Colecturía atiende de 9:00 a. m. a 2:00 p. m., ya sea en la Sede Central o en línea (según disponibilidad del día). <strong>HR Print:</strong> las contrataciones de sublimación se coordinan por Ventas y Colecturía.</div>
+        <!-- AVISO INSTITUCIONAL -->
+        <div class="notice">
+
+          <strong>Disponibilidad de Colecturía:</strong>
+          los horarios publicados corresponden a los períodos
+          establecidos para recibir solicitudes y brindar atención
+          presencial en la Sede Central. Sin embargo, la disponibilidad
+          está sujeta a cambios debido a la agenda académica y otras
+          responsabilidades del encargado.
+
+          <br><br>
+
+          <strong>Importante:</strong>
+          encontrarse dentro del horario de servicio no garantiza que
+          el encargado se encuentre físicamente en la sede. Por ello,
+          se recomienda consultar previamente la disponibilidad antes
+          de realizar una visita.
+
+          <br><br>
+
+          <strong>Atención por WhatsApp:</strong>
+          puedes enviar consultas al
+          <a
+            href="https://wa.me/50376314500"
+            target="_blank"
+            rel="noopener noreferrer"
+          >7631-4500</a>.
+          Los mensajes recibidos podrán ser atendidos según la
+          disponibilidad del encargado. El envío de un mensaje
+          no garantiza una respuesta inmediata.
+
+          <br><br>
+
+          <strong>HR Print:</strong>
+          las contrataciones de sublimación se coordinan por medio
+          de Ventas y Colecturía.
+
+        </div>
+
       </div>
     </section>
 
-    <section class="contact-section" id="informacion-contacto" aria-labelledby="contact-heading">
+    <!-- INFORMACIÓN DE CONTACTO -->
+    <section
+      class="contact-section"
+      id="informacion-contacto"
+      aria-labelledby="contact-heading"
+    >
       <div class="container">
-        <h2 id="contact-heading" class="contact-heading">Sede Central</h2>
+
+        <h2 id="contact-heading" class="contact-heading">
+          Sede Central
+        </h2>
+
         <div class="contact-grid">
+
+          <!-- SEDE CENTRAL -->
           <article class="contact-item">
+
             <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.8 19.8 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.9.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/>
+              </svg>
             </span>
+
             <h3>Conmutador · Sede Central</h3>
-            <p class="contact-phone">Teléfono: <a href="tel:+50376787198">7678–7198</a></p>
-            <p class="contact-address">Dirección: Carr. Guatajiagua – Yamabal<br>Guatajiagua, El Salvador.</p>
+
+            <p class="contact-phone">
+              Teléfono:
+              <a href="tel:+50376787198">7678–7198</a>
+            </p>
+
+            <p class="contact-address">
+              Dirección: Carr. Guatajiagua – Yamabal<br>
+              Guatajiagua, El Salvador.
+            </p>
+
           </article>
 
+          <!-- VENTAS -->
           <article class="contact-item">
+
             <span class="contact-icon is-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
             </span>
+
             <h3>Área de Ventas</h3>
-            <p class="contact-phone">Teléfono: <a href="tel:+50376787198">7678–7198</a></p>
-            <p class="contact-note">Atención presencial · Todos los días 8:00 a. m. – 4:00 p. m.</p>
+
+            <p class="contact-phone">
+              Teléfono:
+              <a href="tel:+50376787198">7678–7198</a>
+            </p>
+
+            <p class="contact-note">
+              Atención presencial · Todos los días
+              8:00 a. m. – 4:00 p. m.
+            </p>
+
           </article>
 
+          <!-- COLECTURÍA -->
           <article class="contact-item">
+
             <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+              </svg>
             </span>
+
             <h3>Departamento de Colecturía</h3>
-            <p class="contact-phone">WhatsApp: <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631–4500</a></p>
-            <p class="contact-note">L–V 2:00–4:00 p. m. · S–D 9:00 a. m.–2:00 p. m.</p>
+
+            <p class="contact-phone">
+              WhatsApp:
+              <a
+                href="https://wa.me/50376314500"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                7631–4500
+              </a>
+            </p>
+
+            <p class="contact-note">
+              L–V · 9:00 a. m. – 2:00 p. m.<br>
+              S–D · 9:00 a. m. – 12:00 m.
+            </p>
+
+            <p class="contact-note">
+              Atención presencial en Sede Central,
+              sujeta a disponibilidad del encargado.
+              Se recomienda consultar antes de visitar.
+            </p>
+
           </article>
 
+          <!-- HR PRINT -->
           <article class="contact-item">
+
             <span class="contact-icon is-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M20.38 3.46L16 2a4 4 0 0 1-8 0L3.62 3.46a2 2 0 0 0-1.34 2.23l.58 3.47a1 1 0 0 0 .99.84H6v10c0 1.1.9 2 2 2h8a2 2 0 0 0 2-2V10h2.15a1 1 0 0 0 .99-.84l.58-3.47a2 2 0 0 0-1.34-2.23z"/>
+              </svg>
             </span>
+
             <h3>HR Print</h3>
-            <p class="contact-phone">Teléfono: <a href="tel:+50376787198">7678–7198</a></p>
-            <p class="contact-note">Sublimación de camisas por encargo · Todos los días 8:00 a. m. – 4:00 p. m.</p>
+
+            <p class="contact-phone">
+              Teléfono:
+              <a href="tel:+50376787198">7678–7198</a>
+            </p>
+
+            <p class="contact-note">
+              Sublimación de camisas por encargo ·
+              Todos los días 8:00 a. m. – 4:00 p. m.
+            </p>
+
           </article>
 
+          <!-- TIENDA -->
           <article class="contact-item">
+
             <span class="contact-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+              <svg viewBox="0 0 24 24">
+                <circle cx="9" cy="21" r="1"/>
+                <circle cx="20" cy="21" r="1"/>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+              </svg>
             </span>
+
             <h3>Tienda en Línea</h3>
-            <p class="contact-phone">Disponible 24/7</p>
-            <p class="contact-note">Ropa lista para usar · Catálogo, pedidos y seguimiento en línea.</p>
+
+            <p class="contact-phone">
+              Disponible 24/7
+            </p>
+
+            <p class="contact-note">
+              Ropa lista para usar · Catálogo, pedidos y seguimiento en línea.
+            </p>
+
           </article>
 
+          <!-- EDUCATION -->
           <article class="contact-item">
+
             <span class="contact-icon is-blue" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/></svg>
+              <svg viewBox="0 0 24 24">
+                <path d="M22 10L12 5 2 10l10 5 10-5z"/>
+                <path d="M6 12v5c0 1.66 2.69 3 6 3s6-1.34 6-3v-5"/>
+              </svg>
             </span>
+
             <h3>H&amp;R Education</h3>
-            <p class="contact-phone">Cotizaciones escolares</p>
-            <p class="contact-note">Prendas sublimadas por encargo para institutos, salones y equipos.</p>
+
+            <p class="contact-phone">
+              Cotizaciones escolares
+            </p>
+
+            <p class="contact-note">
+              Prendas sublimadas por encargo para institutos,
+              salones y equipos.
+            </p>
+
           </article>
+
         </div>
       </div>
     </section>
 
+    <!-- CIERRE -->
     <section class="closing">
       <div class="container closing-inner">
+
         <div>
           <h2>Hernández &amp; Romero</h2>
-          <p>Consulta nuestros productos y conoce los canales de atención disponibles.</p>
+
+          <p>
+            Consulta nuestros productos y conoce los canales
+            de atención disponibles.
+          </p>
         </div>
-        <a class="btn btn-primary" href="tienda.html">Ir a la tienda ↗</a>
+
+        <a class="btn btn-primary" href="tienda.html">
+          Ir a la tienda ↗
+        </a>
+
       </div>
     </section>
+
   </main>
 
   <div data-layout="footer"></div>
+
   <script src="layouts/layouts.js" defer></script>
+
+  <!-- SISTEMA AUTOMÁTICO DE HORARIOS -->
   <script>
     (function () {
       "use strict";
+
       var SCHEDULES = {
-        "sede-central": { days: [0,1,2,3,4,5,6], start: 8*60, end: 16*60, modality: "presencial" },
-        "ventas": { days: [0,1,2,3,4,5,6], start: 8*60, end: 16*60, modality: "presencial" },
+
+        "sede-central": {
+          days: [0,1,2,3,4,5,6],
+          start: 8 * 60,
+          end: 16 * 60,
+          modality: "presencial"
+        },
+
+        "ventas": {
+          days: [0,1,2,3,4,5,6],
+          start: 8 * 60,
+          end: 16 * 60,
+          modality: "presencial"
+        },
+
         "colecturia": [
-          { days: [1,2,3,4,5], start: 14*60, end: 16*60, modality: "presencial" },
-          { days: [0,6], start: 9*60, end: 14*60, modality: "mixed" }
+          {
+            days: [1,2,3,4,5],
+            start: 9 * 60,
+            end: 14 * 60,
+            modality: "scheduled"
+          },
+          {
+            days: [0,6],
+            start: 9 * 60,
+            end: 12 * 60,
+            modality: "scheduled"
+          }
         ],
-        "hr-print": { days: [0,1,2,3,4,5,6], start: 8*60, end: 16*60, modality: "presencial" },
-        "tienda": { days: [0,1,2,3,4,5,6], start: 0, end: 24*60, alwaysOpen: true, modality: "online" }
+
+        "hr-print": {
+          days: [0,1,2,3,4,5,6],
+          start: 8 * 60,
+          end: 16 * 60,
+          modality: "presencial"
+        },
+
+        "tienda": {
+          days: [0,1,2,3,4,5,6],
+          start: 0,
+          end: 24 * 60,
+          alwaysOpen: true,
+          modality: "online"
+        }
+
       };
+
       function modalitySuffix(mod) {
-        if (mod === "mixed") return " · Sede o línea";
-        if (mod === "online") return " · En línea";
+
+        if (mod === "scheduled") {
+          return " · Disponibilidad programada";
+        }
+
+        if (mod === "online") {
+          return " · En línea";
+        }
+
         return "";
       }
+
       function computeStatus(raw) {
+
         var list = Array.isArray(raw) ? raw : [raw];
+
         var now = new Date();
         var day = now.getDay();
-        var minutes = now.getHours() * 60 + now.getMinutes();
+
+        var minutes =
+          now.getHours() * 60 + now.getMinutes();
+
+        // Servicios disponibles permanentemente.
         for (var i = 0; i < list.length; i++) {
-          if (list[i].alwaysOpen) return { label: "Abierto 24/7", cls: "open" };
+
+          if (list[i].alwaysOpen) {
+            return {
+              label: "Abierto 24/7",
+              cls: "open"
+            };
+          }
+
         }
+
+        // Comprobar horario vigente.
         for (var j = 0; j < list.length; j++) {
+
           var s = list[j];
-          if (s.days.indexOf(day) !== -1 && minutes >= s.start && minutes < s.end) {
+
+          if (
+            s.days.indexOf(day) !== -1 &&
+            minutes >= s.start &&
+            minutes < s.end
+          ) {
+
+            // Colecturía nunca confirma presencia física.
+            if (s.modality === "scheduled") {
+
+              return {
+                label: "Dentro del horario de servicio · Sujeto a disponibilidad",
+                cls: "soon"
+              };
+
+            }
+
             var suffix = modalitySuffix(s.modality);
-            if (s.end - minutes <= 60) return { label: "Por cerrar" + suffix, cls: "soon" };
-            return { label: "Abierto ahora" + suffix, cls: "open" };
+
+            if (s.end - minutes <= 60) {
+
+              return {
+                label: "Por cerrar" + suffix,
+                cls: "soon"
+              };
+
+            }
+
+            return {
+              label: "Abierto ahora" + suffix,
+              cls: "open"
+            };
+
           }
+
         }
+
+        // Comprobar si el servicio está próximo a comenzar.
         for (var k = 0; k < list.length; k++) {
+
           var s2 = list[k];
+
           if (s2.days.indexOf(day) !== -1) {
+
             var toOpen = s2.start - minutes;
-            if (toOpen > 0 && toOpen <= 60) return { label: "Por abrir" + modalitySuffix(s2.modality), cls: "soon" };
+
+            if (toOpen > 0 && toOpen <= 60) {
+
+              if (s2.modality === "scheduled") {
+
+                return {
+                  label: "Próximo horario de servicio · Sujeto a disponibilidad",
+                  cls: "soon"
+                };
+
+              }
+
+              return {
+                label: "Por abrir" + modalitySuffix(s2.modality),
+                cls: "soon"
+              };
+
+            }
+
           }
+
         }
-        return { label: "Cerrado", cls: "closed" };
+
+        return {
+          label: "Fuera del horario de servicio",
+          cls: "closed"
+        };
+
       }
+
       function render() {
+
         var els = document.querySelectorAll("[data-schedule]");
+
         for (var i = 0; i < els.length; i++) {
+
           var el = els[i];
+
           var key = el.getAttribute("data-schedule");
+
           var sch = SCHEDULES[key];
+
           if (!sch) continue;
+
           var st = computeStatus(sch);
+
           el.className = "status-badge " + st.cls;
+
           el.textContent = st.label;
+
         }
+
       }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", render);
-      else render();
+
+      // Primera ejecución.
+      if (document.readyState === "loading") {
+
+        document.addEventListener("DOMContentLoaded", render);
+
+      } else {
+
+        render();
+
+      }
+
+      // Actualización automática cada minuto.
       setInterval(render, 60000);
+
     })();
   </script>
+
 </body>
 </html>
