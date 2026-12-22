@@ -78,8 +78,13 @@
     .directory-page .meta-label { display:block;color:var(--muted);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase; }
     .directory-page .meta-value { display:block;color:var(--navy);font-size:12px;font-weight:800;line-height:1.6; }
     .directory-page .meta-value a { color:var(--teal);text-decoration:underline;text-underline-offset:3px; }
-    .directory-page .notice { margin-top:22px;padding:17px 20px;border-radius:7px;background:#EAF5F5;border-left:4px solid var(--teal);color:#315765;font-size:12px;line-height:1.8; }
+
+    .directory-page .notice { margin-top:22px;padding:18px 22px;border-radius:7px;background:#EAF5F5;border-left:4px solid var(--teal);color:#315765;font-size:12px;line-height:1.8; }
     .directory-page .notice strong { color:var(--navy); }
+    .directory-page .notice-list { margin:8px 0 0; padding-left:18px; display:grid; gap:7px; }
+    .directory-page .notice-list li { line-height:1.75; }
+    .directory-page .notice-list li::marker { color:var(--teal); }
+    .directory-page .notice-list a { color:var(--teal); text-decoration:underline; text-underline-offset:3px; font-weight:700; }
 
     .directory-page .contact-section { background: #F8FAFC; padding: 68px 0 78px; border-top: 1px solid var(--line); }
     .directory-page .contact-heading { margin: 0 0 46px; color: var(--navy); font-size: clamp(28px, 3.6vw, 40px); font-weight: 800; letter-spacing: -1px; text-align: center; line-height: 1.15; }
@@ -174,7 +179,7 @@
           <p class="location-card-phone">Tel. <a href="tel:+50376787198">7678–7198</a></p>
           <div class="location-card-facts">
             <span><strong>Horario general:</strong> todos los días, 8:00 a. m. – 4:00 p. m.</span>
-            <span><strong>Colecturía:</strong> L–V 9:00 a. m. – 2:00 p. m. · S–D 9:00 a. m. – 12:00 m. (ventana de recepción sujeta a disponibilidad)</span>
+            <span><strong>Colecturía:</strong> L–V 9:00 a. m. – 2:00 p. m. · S–D 9:00 a. m. – 12:00 m. (sujeto a disponibilidad)</span>
             <span><strong>Áreas de atención:</strong> Ventas, Colecturía y HR Print</span>
             <span><strong>Modalidad:</strong> atención presencial</span>
           </div>
@@ -215,13 +220,13 @@
             <div>
               <span class="unit-type">Gestión administrativa y financiera</span>
               <h3>Departamento de Colecturía</h3>
-              <p>Registra y verifica los pagos efectuados por los clientes, mantiene el control de ingresos y comprobantes, y atiende consultas relacionadas con pagos, cobros, devoluciones y reembolsos. También realiza el registro digital de los pagos reportados por el área correspondiente. El horario indicado corresponde a la <strong>ventana de recepción</strong> de solicitudes; la atención presencial está sujeta a disponibilidad y puede cambiar sin previo aviso.</p>
+              <p>Registra y verifica los pagos efectuados por los clientes, mantiene el control de ingresos y comprobantes, y atiende consultas relacionadas con pagos, cobros, devoluciones y reembolsos. También realiza el registro digital de los pagos reportados por el área correspondiente. El horario indicado corresponde al período de recepción de solicitudes; la atención presencial está sujeta a disponibilidad y puede cambiar sin previo aviso.</p>
             </div>
             <div class="department-meta">
               <div><span class="meta-label">Estado</span><span data-schedule="colecturia"></span></div>
               <div><span class="meta-label">Ubicación</span><span class="meta-value">Sede Central</span></div>
               <div>
-                <span class="meta-label">Horario de recepción</span>
+                <span class="meta-label">Horario de atención</span>
                 <span class="meta-value">
                   L–V · 9:00 a. m. – 2:00 p. m.<br>
                   S–D · 9:00 a. m. – 12:00 m.<br>
@@ -249,10 +254,14 @@
         </div>
 
         <div class="notice">
-          <strong>Horario de Colecturía:</strong> lunes a viernes, 9:00 a. m. – 2:00 p. m.; sábados y domingos, 9:00 a. m. – 12:00 m., en la Sede Central.
-          <strong>Importante:</strong> que el estado muestre «Horario de recepción» no garantiza que el personal de Colecturía se encuentre en la Sede Central en ese momento; se trata de la ventana en la que se pueden recibir solicitudes y está sujeta a disponibilidad y a cambios sin previo aviso. Si necesitas confirmar presencia, escríbenos por WhatsApp al <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631-4500</a> antes de acercarte.
-          <strong>Fuera de horario:</strong> puedes enviar tu consulta por WhatsApp en cualquier momento; los mensajes recibidos fuera de la ventana de recepción podrán ser atendidos en la siguiente ventana disponible, sin que ello implique respuesta inmediata.
-          <strong>HR Print:</strong> las contrataciones de sublimación se coordinan por Ventas y Colecturía.
+          <strong>Información importante sobre Colecturía:</strong>
+          <ul class="notice-list">
+            <li><strong>Horario de atención:</strong> lunes a viernes, 9:00 a. m. – 2:00 p. m.; sábados y domingos, 9:00 a. m. – 12:00 m., en la Sede Central.</li>
+            <li><strong>Disponibilidad:</strong> el horario indicado corresponde al período en que se pueden recibir solicitudes; no garantiza que el personal de Colecturía se encuentre en la Sede Central en ese momento. La atención presencial está sujeta a disponibilidad y a cambios sin previo aviso.</li>
+            <li><strong>Confirmación:</strong> si necesitas confirmar presencia, escríbenos por WhatsApp al <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631-4500</a> antes de acercarte.</li>
+            <li><strong>Fuera de horario:</strong> puedes enviar tu consulta por WhatsApp en cualquier momento. Los mensajes recibidos fuera del horario de atención podrán ser atendidos en el siguiente horario disponible, sin que ello implique respuesta inmediata.</li>
+            <li><strong>HR Print:</strong> las contrataciones de sublimación se coordinan por Ventas y Colecturía.</li>
+          </ul>
         </div>
       </div>
     </section>
@@ -285,7 +294,7 @@
             </span>
             <h3>Departamento de Colecturía</h3>
             <p class="contact-phone">WhatsApp: <a href="https://wa.me/50376314500" target="_blank" rel="noopener">7631–4500</a></p>
-            <p class="contact-note">L–V 9:00 a. m. – 2:00 p. m. · S–D 9:00 a. m. – 12:00 m.<br>Sede Central · ventana de recepción sujeta a disponibilidad.</p>
+            <p class="contact-note">L–V 9:00 a. m. – 2:00 p. m. · S–D 9:00 a. m. – 12:00 m.<br>Sede Central · atención sujeta a disponibilidad.</p>
           </article>
 
           <article class="contact-item">
@@ -345,13 +354,13 @@
         "tienda": { days: [0,1,2,3,4,5,6], start: 0, end: 24*60, alwaysOpen: true, modality: "online" }
       };
 
-      /* Etiquetas específicas para Colecturía: el estado indica una ventana
+      /* Etiquetas específicas para Colecturía: el estado indica el horario
          de recepción, no la presencia garantizada del personal en la sede. */
       var CUSTOM_LABELS = {
         "colecturia": {
-          open: "Horario de recepción",
+          open: "Horario de atención",
           soonClose: "Cierra pronto",
-          soonOpen: "Próxima ventana",
+          soonOpen: "Próximo horario",
           closed: "Fuera de horario"
         }
       };
